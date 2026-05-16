@@ -1,0 +1,33 @@
+[project]
+name = "vand-retail"
+version = "0.1.0"
+description = "VAND 4.0 Retail Track — Your submission"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pandas",
+    "Pillow",
+    "pyarrow",
+    "PyYAML",
+    "safetensors",
+    "scikit-learn",
+    "timm",
+    "torch",
+    "torchvision",
+    "tqdm",
+]
+
+[project.scripts]
+train-retail = "retail.train:main"
+test-retail = "retail.test:main"
+submit-retail = "retail.submit:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/retail"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/retail/configs" = "retail/configs"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

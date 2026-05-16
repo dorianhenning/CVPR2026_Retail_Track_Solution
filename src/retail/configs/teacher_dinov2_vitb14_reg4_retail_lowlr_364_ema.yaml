@@ -1,0 +1,77 @@
+seed: 42
+output_dir: outputs/dinov2_vitb14_reg4_retail_lowlr_364_ema
+data:
+  root: /root/autodl-tmp/Dataset
+  train_subset: train
+  train_subsets:
+  - train
+  val_subset: validation
+  test_subset: test
+  image_key: query_image
+  reference_key: reference_image
+  use_references: false
+  max_references: 3
+  image_size: 364
+  num_workers: 16
+augment:
+  hflip: 0.5
+  vflip: 0.5
+  auto_augment: rand-m9-mstd0.5-inc1
+model:
+  backbone: dinov2_vitb14_reg4
+  choices:
+    dinov2_vits14_reg4:
+      name: vit_small_patch14_reg4_dinov2
+      checkpoint: /root/autodl-tmp/code/VAND/dinov2_vits14_reg4_pretrain.pth
+    dinov2_vitb14_reg4:
+      name: vit_base_patch14_reg4_dinov2
+      checkpoint: /root/autodl-tmp/code/VAND/dinov2_vitb14_reg4_pretrain.pth
+  freeze_backbone: false
+  dropout: 0.2
+  hidden_dim: 512
+train:
+  epochs: 32
+  batch_size: 32
+  val_batch_size: 64
+  grad_accum_steps: 1
+  lr: 1e-5
+  backbone_lr: 1e-5
+  weight_decay: 0.05
+  optimizer: adamw
+  scheduler: cosine
+  min_lr: 1e-6
+  pos_weight: null
+  losses:
+    any_defect:
+      weight: 1.0
+      pos_weight: auto
+    severity:
+      weight: 0.3
+    defect_type:
+      weight: 0.3
+    ranking:
+      weight: 0.0
+      margin: 0.2
+  bf16: true
+  amp: true
+  ema:
+    enabled: true
+    decay: 0.9999
+  compile:
+    enabled: true
+    mode: max-autotune
+    fullgraph: false
+    dynamic: null
+  channels_last: true
+  clip_grad_norm: 1.0
+  log_every: 200
+  save_every: 5
+  save_logs: true
+  max_train_steps: null
+  max_val_batches: null
+infer:
+  checkpoint: outputs/dinov2_vitb14_retail_baseline/best.pt
+  batch_size: 1
+  output_csv: outputs/predictions_teamname.csv
+  zip: true
+  csv_header: false

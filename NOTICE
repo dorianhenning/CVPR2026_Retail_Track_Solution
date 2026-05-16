@@ -1,0 +1,15 @@
+VAND 4.0 Retail Track Solution
+
+This repository is licensed for non-commercial use under the PolyForm
+Noncommercial License 1.0.0.
+
+Portions of this repository are derived from the official VAND 4.0 Challenge
+code template and utility scripts:
+
+  Copyright (C) 2026 Intel Corporation
+  SPDX-License-Identifier: Apache-2.0
+
+Those Apache-2.0 notices are retained in the relevant source files. The
+overall repository license is selected to satisfy the VAND 4.0 Retail Track
+technical guideline requirement that the code repository use a non-commercial
+open-source license compatible with the Kaputt/Kaputt2 dataset.
